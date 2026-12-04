@@ -17,7 +17,7 @@ const httpServer = http.createServer(app);
 // Allowed frontend origins
 const allowedOrigins = [
   "http://localhost:3000",
-  "https://ai-chatbot-ebon-phi.vercel.app"
+  "https://ai-chatbot-git-main-sheetalanand45.vercel.app/"
 ];
 
 // HTTP CORS configuration
