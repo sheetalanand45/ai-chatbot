@@ -14,9 +14,15 @@ const chatRoutes = require("./routes/chatRoutes");
 const app = express();
 const httpServer = http.createServer(app);
 
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://ai-chatbot-ebon-phi.vercel.app"
+];
+
 // HTTP CORS configuration
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: allowedOrigins,
   credentials: true
 }));
 
@@ -37,7 +43,7 @@ app.get("/", (req, res) => {
 // Socket.io configuration
 const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true
   }
@@ -66,7 +72,6 @@ io.use((socket, next) => {
 io.on("connection", (socket) => {
   console.log(`User connected: ${socket.userId}`);
 
-  // Join a private room for this user
   socket.join(`user:${socket.userId}`);
 
   socket.on("disconnect", () => {
